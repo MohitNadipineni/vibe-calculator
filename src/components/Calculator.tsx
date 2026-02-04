@@ -101,170 +101,84 @@ export default function Calculator() {
   };
 
   return (
-    <div className="relative w-full h-screen overflow-hidden bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
+    <div className="relative w-full h-screen overflow-hidden bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-blue-100/40 via-transparent to-purple-100/40"></div>
 
-      <div className="relative z-10 flex items-center justify-center min-h-screen p-4 md:p-8">
-        <div className="flex gap-6 w-full max-w-6xl">
-          <div className="flex-1 flex items-center justify-center">
-            <div className="w-full max-w-sm">
-              <div className="backdrop-blur-xl bg-white/30 rounded-3xl shadow-2xl border border-white/20 p-8 relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-white/40 to-white/10 pointer-events-none"></div>
-                <div className="absolute -top-20 -right-20 w-40 h-40 bg-blue-400/20 rounded-full blur-3xl"></div>
-                <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-purple-400/20 rounded-full blur-3xl"></div>
-
-                <div className="relative z-10">
-                  <div className="mb-6">
-                    <div className="text-sm text-gray-600 h-6 text-right font-light">
-                      {equation}
-                    </div>
-                    <div className="text-5xl font-light text-gray-900 text-right break-all">
-                      {display}
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-4 gap-3">
-                    <CalcButton onClick={handleClear} className="bg-gray-400/40 hover:bg-gray-400/60">
-                      AC
-                    </CalcButton>
-                    <CalcButton onClick={handleNegate} className="bg-gray-400/40 hover:bg-gray-400/60">
-                      +/-
-                    </CalcButton>
-                    <CalcButton onClick={handlePercent} className="bg-gray-400/40 hover:bg-gray-400/60">
-                      %
-                    </CalcButton>
-                    <CalcButton onClick={() => handleOperator('÷')} className="bg-blue-500/60 hover:bg-blue-500/80 text-white">
-                      ÷
-                    </CalcButton>
-
-                    {['7', '8', '9'].map((num) => (
-                      <CalcButton key={num} onClick={() => handleNumber(num)}>
-                        {num}
-                      </CalcButton>
-                    ))}
-                    <CalcButton onClick={() => handleOperator('×')} className="bg-blue-500/60 hover:bg-blue-500/80 text-white">
-                      ×
-                    </CalcButton>
-
-                    {['4', '5', '6'].map((num) => (
-                      <CalcButton key={num} onClick={() => handleNumber(num)}>
-                        {num}
-                      </CalcButton>
-                    ))}
-                    <CalcButton onClick={() => handleOperator('-')} className="bg-blue-500/60 hover:bg-blue-500/80 text-white">
-                      -
-                    </CalcButton>
-
-                    {['1', '2', '3'].map((num) => (
-                      <CalcButton key={num} onClick={() => handleNumber(num)}>
-                        {num}
-                      </CalcButton>
-                    ))}
-                    <CalcButton onClick={() => handleOperator('+')} className="bg-blue-500/60 hover:bg-blue-500/80 text-white">
-                      +
-                    </CalcButton>
-
-                    <CalcButton onClick={() => setShowHistory(!showHistory)} className="col-span-1">
-                      <History size={20} />
-                    </CalcButton>
-                    <CalcButton onClick={() => handleNumber('0')}>
-                      0
-                    </CalcButton>
-                    <CalcButton onClick={handleDecimal}>
-                      .
-                    </CalcButton>
-                    <CalcButton onClick={handleEquals} className="bg-blue-500/60 hover:bg-blue-500/80 text-white">
-                      =
-                    </CalcButton>
-                  </div>
-                </div>
+      <div className="relative z-10 flex flex-col md:flex-row gap-6 w-full max-w-4xl items-center justify-center">
+        {/* Main Calculator Body */}
+        <div className="w-full max-w-sm backdrop-blur-xl bg-white/30 rounded-3xl shadow-2xl border border-white/20 p-8 relative overflow-hidden">
+          <div className="relative z-10">
+            {/* Display Screen */}
+            <div className="mb-6 bg-white/20 p-6 rounded-2xl border border-white/10 shadow-inner">
+              <div className="text-sm text-gray-500 h-6 text-right font-light">
+                {equation}
+              </div>
+              <div className="text-5xl font-light text-gray-900 text-right break-all">
+                {display}
               </div>
             </div>
-          </div>
 
-          <div
-            className={`transition-all duration-500 ease-in-out ${
-              showHistory ? 'w-80 opacity-100' : 'w-0 opacity-0 pointer-events-none'
-            }`}
-          >
-            <div className="backdrop-blur-xl bg-white/30 rounded-3xl shadow-2xl border border-white/20 p-6 h-[600px] flex flex-col relative overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-white/40 to-white/10 pointer-events-none"></div>
+            {/* Button Grid - Fixed 4 Column Layout */}
+            <div className="grid grid-cols-4 gap-3">
+              <CalcButton onClick={handleClear} className="bg-gray-200 text-gray-800">AC</CalcButton>
+              <CalcButton onClick={handleNegate} className="bg-gray-200 text-gray-800">+/-</CalcButton>
+              <CalcButton onClick={handlePercent} className="bg-gray-200 text-gray-800">%</CalcButton>
+              <button onClick={() => handleOperator('÷')} className="aspect-square rounded-2xl text-xl bg-blue-600 text-white font-bold shadow-lg hover:scale-105 active:scale-95 transition-all">÷</button>
 
-              <div className="relative z-10 flex justify-between items-center mb-4">
-                <h2 className="text-xl font-light text-gray-900">History</h2>
-                <button
-                  onClick={() => setShowHistory(false)}
-                  className="p-2 rounded-full hover:bg-white/30 transition-all"
-                >
-                  <X size={20} />
-                </button>
-              </div>
+              <CalcButton onClick={() => handleNumber('7')}>7</CalcButton>
+              <CalcButton onClick={() => handleNumber('8')}>8</CalcButton>
+              <CalcButton onClick={() => handleNumber('9')}>9</CalcButton>
+              <button onClick={() => handleOperator('×')} className="aspect-square rounded-2xl text-xl bg-blue-600 text-white font-bold shadow-lg hover:scale-105 active:scale-95 transition-all">×</button>
 
-              <div className="relative z-10 flex-1 overflow-y-auto space-y-2 scrollbar-thin">
-                {history.length === 0 ? (
-                  <p className="text-gray-500 text-center mt-8 text-sm">No calculations yet</p>
-                ) : (
-                  history.map((item) => (
-                    <div
-                      key={item.id}
-                      className="p-3 rounded-xl bg-white/40 hover:bg-white/60 transition-all cursor-pointer backdrop-blur-sm"
-                      onClick={() => {
-                        setDisplay(item.result);
-                        setEquation('');
-                        setIsNewNumber(true);
-                      }}
-                    >
-                      <div className="text-sm text-gray-600">{item.expression}</div>
-                      <div className="text-lg font-medium text-gray-900">= {item.result}</div>
-                    </div>
-                  ))
-                )}
-              </div>
+              <CalcButton onClick={() => handleNumber('4')}>4</CalcButton>
+              <CalcButton onClick={() => handleNumber('5')}>5</CalcButton>
+              <CalcButton onClick={() => handleNumber('6')}>6</CalcButton>
+              <button onClick={() => handleOperator('-')} className="aspect-square rounded-2xl text-xl bg-blue-600 text-white font-bold shadow-lg hover:scale-105 active:scale-95 transition-all">-</button>
 
-              {history.length > 0 && (
-                <button
-                  onClick={clearHistory}
-                  className="relative z-10 mt-4 w-full py-2 rounded-xl bg-red-400/40 hover:bg-red-400/60 text-red-900 transition-all font-medium"
-                >
-                  Clear History
-                </button>
-              )}
+              <CalcButton onClick={() => handleNumber('1')}>1</CalcButton>
+              <CalcButton onClick={() => handleNumber('2')}>2</CalcButton>
+              <CalcButton onClick={() => handleNumber('3')}>3</CalcButton>
+              <button onClick={() => handleOperator('+')} className="aspect-square rounded-2xl text-xl bg-blue-600 text-white font-bold shadow-lg hover:scale-105 active:scale-95 transition-all">+</button>
+
+              <CalcButton onClick={() => setShowHistory(!showHistory)} className="bg-gray-100">H</CalcButton>
+              <CalcButton onClick={() => handleNumber('0')}>0</CalcButton>
+              <CalcButton onClick={handleDecimal}>.</CalcButton>
+              <button onClick={handleEquals} className="aspect-square rounded-2xl text-xl bg-blue-600 text-white font-bold shadow-lg hover:scale-105 active:scale-95 transition-all">=</button>
             </div>
           </div>
         </div>
+
+        {/* History Sidebar - Only shows when H is clicked */}
+        {showHistory && (
+          <div className="w-full md:w-80 backdrop-blur-xl bg-white/40 rounded-3xl shadow-2xl border border-white/20 p-6 h-[500px] flex flex-col animate-in fade-in slide-in-from-right-4 duration-300">
+            <h2 className="text-xl font-light text-gray-900 mb-4">History</h2>
+            <div className="flex-1 overflow-y-auto space-y-2">
+              {history.length === 0 ? (
+                <p className="text-gray-500 text-center mt-8 text-sm">No calculations yet</p>
+              ) : (
+                history.map((item) => (
+                  <div key={item.id} className="p-3 rounded-xl bg-white/50 hover:bg-white/70 cursor-pointer" onClick={() => { setDisplay(item.result); setEquation(''); }}>
+                    <div className="text-xs text-gray-500">{item.expression}</div>
+                    <div className="text-md font-medium text-gray-800">= {item.result}</div>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
-}
+  }
 
-function CalcButton({
-  children,
-  onClick,
-  className = '',
-}: {
-  children: React.ReactNode;
-  onClick: () => void;
-  className?: string;
-}) {
+  // Ensure this component is at the very bottom of the file
+  function CalcButton({ children, onClick, className = '' }: { children: React.ReactNode; onClick: () => void; className?: string; }) {
   return (
     <button
       onClick={onClick}
-      className={`
-        aspect-square rounded-2xl text-xl font-light
-        backdrop-blur-sm bg-white/50 hover:bg-white/70
-        border border-white/30
-        shadow-lg hover:shadow-xl
-        transition-all duration-200
-        active:scale-95 active:shadow-inner
-        hover:scale-105
-        flex items-center justify-center
-        ${className}
-      `}
-      style={{
-        boxShadow: '0 8px 32px rgba(0, 0, 0, 0.1), inset 0 1px 2px rgba(255, 255, 255, 0.5)',
-      }}
+      className={`aspect-square rounded-2xl text-xl font-light backdrop-blur-sm bg-white/60 hover:bg-white/80 border border-white/30 shadow-md hover:scale-105 active:scale-95 transition-all flex items-center justify-center text-gray-800 ${className}`}
     >
       {children}
     </button>
   );
-}
+  }
